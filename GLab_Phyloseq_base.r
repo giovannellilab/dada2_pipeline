@@ -416,7 +416,7 @@ pseq.gen_perc1 <- ps_prune(pseq.gen_taxclean, min.abundance = 0.01)
 
 #Barplot
 plot_bar(pseq.phylum_perc1, fill ="Phylum", x='code') +
-  scale_fill_manual(na.value="black","Phylum",values = colorRampPalette(brewer.pal(9, "PuBuGn"))(13)) + #Adapt the palette PuBuGn to the number of taxa you have in the phyloseq object you are plotting (i.e, 13 in my case)
+  scale_fill_manual(na.value="black","Phylum",values = colorRampPalette(brewer.pal(9, "PuBuGn"))(ntaxa(pseq.phylum_perc1)) + 
   ylab("Relative Abundance (%)") + 
   scale_y_continuous(labels=c(0,25,50,75,100))  +
   theme_glab() + 
@@ -425,28 +425,28 @@ plot_bar(pseq.phylum_perc1, fill ="Phylum", x='code') +
     
 plot_bar(pseq.class_perc1, fill ="Class", x='code') +
   scale_y_continuous(labels=c(0,25,50,75,100)) + ylab("Relative Abundance (%)") +
-  scale_fill_manual(na.value="black","Class",values = colorRampPalette(brewer.pal(11, "Spectral"))(15)) + #Adapt the palette Spectral to the number of taxa you have in the phyloseq object you are plotting (i.e, 15 in my case) 
+  scale_fill_manual(na.value="black","Class",values = colorRampPalette(brewer.pal(11, "Spectral"))(ntaxa(pseq.class_perc1)) +  
   theme_glab() + 
   theme(strip.text.x = element_text(size=14),
         legend.position = "bottom", aspect.ratio = 0.5)
     
 plot_bar(pseq.order_perc1, fill ="Order", x='code') +
   scale_y_continuous(labels=c(0,25,50,75,100)) + ylab("Relative Abundance (%)") +
-  scale_fill_manual(na.value="black","Order",values = colorRampPalette(brewer.pal(11, "PuOr"))(20)) + #Adapt the palette PuOr to the number of taxa you have in the phyloseq object you are plotting (i.e, 20 in my case)
+  scale_fill_manual(na.value="black","Order",values = colorRampPalette(brewer.pal(11, "PuOr"))(ntaxa(pseq.order_perc1)) + 
   theme_glab() + 
   theme(strip.text.x = element_text(size=14),
         legend.position = "bottom", aspect.ratio = 0.5)
 
 plot_bar(pseq.family_perc1, fill ="Family", x='code') +
   scale_y_continuous(labels=c(0,25,50,75,100)) + ylab("Relative Abundance (%)") +
-  scale_fill_manual(na.value="black","Family",values = colorRampPalette(brewer.pal(11, "BrBG"))(22)) + #Adapt the palette BrBG to the number of taxa you have in the phyloseq object you are plotting (i.e, 22 in my case)
+  scale_fill_manual(na.value="black","Family",values = colorRampPalette(brewer.pal(11, "BrBG"))(ntaxa(pseq.family_perc1)) + 
   theme_glab() + 
   theme(strip.text.x = element_text(size=14),
         legend.position = "bottom", aspect.ratio = 0.5)
 
 plot_bar(pseq.gen_perc1, fill ="Genus", x='code') +
   scale_y_continuous(labels=c(0,25,50,75,100)) + ylab("Relative Abundance (%)") +
-  scale_fill_manual(na.value="black","Genus",values = colorRampPalette(brewer.pal(11, "RdBu"))(23)) + #Adapt the palette RdBu to the number of taxa you have in the phyloseq object you are plotting (i.e, 23 in my case)
+  scale_fill_manual(na.value="black","Genus",values = colorRampPalette(brewer.pal(11, "RdBu"))(ntaxa(pseq.gen_perc1)) + 
   theme_glab() + 
   theme(strip.text.x = element_text(size=14),
         legend.position = "bottom", aspect.ratio = 0.5)
